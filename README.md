@@ -87,6 +87,11 @@ Open http://localhost:3000
 
 Push to `main` or trigger the workflow manually.
 
+The workflow builds and pushes a commit-tagged SPA image and updates the
+Container App. If the app uses multiple-revision mode, verify the new revision
+is healthy and receiving traffic, then deactivate the old revisions in Azure.
+Updating the image alone does not deactivate them.
+
 ## License
 
 MIT
