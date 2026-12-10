@@ -92,6 +92,7 @@ jobs:
         run: |
           IMAGE=${{ steps.bicep.outputs.acr_server }}/${{ env.APP_NAME }}-spa:${{ github.sha }}
           docker build -t $IMAGE .
+          sh tests/nginx-entrypoint.sh "$IMAGE"
           docker push $IMAGE
           echo "spa_image=$IMAGE" >> $GITHUB_ENV
 

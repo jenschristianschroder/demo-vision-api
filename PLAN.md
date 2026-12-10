@@ -63,7 +63,7 @@ Azure AI Vision API (Image Analysis 4.0)
 
 | Container | Build                          | Port | Notes                                    |
 |-----------|--------------------------------|------|------------------------------------------|
-| SPA       | node:20-alpine → nginx:alpine | 80   | Multi-stage; nginx serves static + proxies `/api/` and `/health/` to API |
+| SPA       | node:20-alpine → mcr.microsoft.com/azurelinux/base/nginx:1.30.6-2-azl3.0.20261120 | 80 | Multi-stage; nginx serves static + proxies `/api/` and `/health/` to API |
 | API       | node:20-alpine → node:20-alpine | 3001 | Multi-stage; runtime `node dist/index.js`|
 
 ### Infrastructure (Bicep)
